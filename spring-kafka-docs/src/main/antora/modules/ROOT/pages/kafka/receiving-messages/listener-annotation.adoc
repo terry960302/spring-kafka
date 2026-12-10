@@ -105,7 +105,7 @@ public void listen(String data) {
 
 
 You can simply configure the topic directly by name.
-In this case, you can also configure the multiple topics like `topics = {"myTopic1", myTopic2"}`.
+In this case, you can also configure the multiple topics like `topics = {"myTopic1", "myTopic2"}`.
 
 You can also configure topics using topicPattern, which enables topic subscription based on a regular expression.
 
