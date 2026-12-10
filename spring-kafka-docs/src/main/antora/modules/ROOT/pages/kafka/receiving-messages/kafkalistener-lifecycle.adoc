@@ -73,7 +73,7 @@ Collection<MessageListenerContainer> filteredContainers =
 
 // Regex matching (Predicate<String>)
 Collection<MessageListenerContainer> regexFilteredContainers =
-    registry.getListenerContainersMatching(myPattern::matches);
+    registry.getListenerContainersMatching(myPattern.asMatchPredicate());
 
 // Pre-built Set of IDs (Predicate<String>)
 Collection<MessageListenerContainer> setFilteredContainers =
