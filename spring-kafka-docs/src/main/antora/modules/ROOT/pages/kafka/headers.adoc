@@ -52,7 +52,7 @@ public JsonKafkaHeaderMapper() { <1>
     ...
 }
 
-public JsonKafkaHeaderMapper(ObjectMapper objectMapper) { <2>
+public JsonKafkaHeaderMapper(JsonMapper jsonMapper) { <2>
     ...
 }
 
@@ -60,15 +60,15 @@ public JsonKafkaHeaderMapper(String... patterns) { <3>
     ...
 }
 
-public JsonKafkaHeaderMapper(ObjectMapper objectMapper, String... patterns) { <4>
+public JsonKafkaHeaderMapper(JsonMapper jsonMapper, String... patterns) { <4>
     ...
 }
 ----
 
-<1> Uses a default Jackson `ObjectMapper` and maps most headers, as discussed before the example.
-<2> Uses the provided Jackson `ObjectMapper` and maps most headers, as discussed before the example.
-<3> Uses a default Jackson `ObjectMapper` and maps headers according to the provided patterns.
-<4> Uses the provided Jackson `ObjectMapper` and maps headers according to the provided patterns.
+<1> Uses a default Jackson `JsonMapper` and maps most headers, as discussed before the example.
+<2> Uses the provided Jackson `JsonMapper` and maps most headers, as discussed before the example.
+<3> Uses a default Jackson `JsonMapper` and maps headers according to the provided patterns.
+<4> Uses the provided Jackson `JsonMapper` and maps headers according to the provided patterns.
 
 Patterns are rather simple and can contain a leading wildcard (`+++*+++`), a trailing wildcard, or both (for example, `+++*+++.cat.+++*+++`).
 You can negate patterns with a leading `!`.
@@ -154,7 +154,7 @@ To create a mapper for inbound mapping, use one of the static methods on the res
 public static JsonKafkaHeaderMapper forInboundOnlyWithMatchers(String... patterns) {
 }
 
-public static JsonKafkaHeaderMapper forInboundOnlyWithMatchers(ObjectMapper objectMapper, String... patterns) {
+public static JsonKafkaHeaderMapper forInboundOnlyWithMatchers(JsonMapper jsonMapper, String... patterns) {
 }
 
 public static SimpleKafkaHeaderMapper forInboundOnlyWithMatchers(String... patterns) {
